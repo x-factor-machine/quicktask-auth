@@ -111,6 +111,19 @@ docker build -t quicktask-auth:dev .
 Build multi-stage (Maven + JDK 21 → runtime UBI OpenJDK 21), corre como usuario no root (185) en el puerto 8080.
 La imagen no contiene claves: la privada se monta desde un Secret en `/keys/private.pem`.
 
+## Despliegue en el circuito GitOps
+
+Se despliega como una app más con el chart genérico: `apps/quicktask-auth/` en
+[`gitops-app-values`](https://github.com/slashispy/gitops-app-values). Las claves y el cliente
+de demo los crea `make keys` en [`kind-gitops-utility-belt`](https://github.com/slashispy/kind-gitops-utility-belt)
+como Secrets del cluster (`quicktask-auth-keys`, `quicktask-auth-demo-client`); el Secret con la clave
+pública (`quicktask-jwt-public`) es el que monta `quicktask`. Tutorial completo en el
+[sitio del proyecto](https://slashispy.github.io/kind-gitops-utility-belt/tutorial).
+
+El servicio es **sin estado y sin base de datos**. Si en el futuro necesitara persistencia
+(por ejemplo, registro de clientes dinámico o revocación de tokens), usaría el MongoDB del cluster
+(`mongodb.quicktask.svc.cluster.local`) en lugar de introducir otro almacenamiento.
+
 ## Seguridad
 
 - La clave privada y los hashes de clientes llegan por Secret; nada sensible en el repo.
