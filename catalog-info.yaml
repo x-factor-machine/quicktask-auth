@@ -1,0 +1,30 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: quicktask-auth
+  title: QuickTask Auth
+  description: Quarkus service that issues RS256 JWTs with client credentials
+  tags: [java, quarkus, jwt]
+  annotations:
+    github.com/project-slug: x-factor-machine/quicktask-auth
+    backstage.io/kubernetes-id: quicktask-auth
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/slashispy
+  system: quicktask-gitops
+  providesApis: [quicktask-auth]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: quicktask-auth
+  title: QuickTask Auth API
+  description: Issues tokens and publishes the public key
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: user:default/slashispy
+  system: quicktask-gitops
+  definition:
+    $text: ./openapi.yaml

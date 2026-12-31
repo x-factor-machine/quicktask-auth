@@ -1,21 +1,21 @@
 # quicktask-auth
 
-[![CI](https://github.com/slashispy/quicktask-auth/actions/workflows/ci.yml/badge.svg)](https://github.com/slashispy/quicktask-auth/actions/workflows/ci.yml)
+[![CI](https://github.com/x-factor-machine/quicktask-auth/actions/workflows/ci.yml/badge.svg)](https://github.com/x-factor-machine/quicktask-auth/actions/workflows/ci.yml)
 
 Microservicio [Quarkus](https://quarkus.io/) que **emite JWT firmados con RS256** para
-[`quicktask`](https://github.com/slashispy/quicktask). `quicktask` valida los tokens en su
+[`quicktask`](https://github.com/x-factor-machine/quicktask). `quicktask` valida los tokens en su
 middleware usando solo la **clave pública**; la clave privada vive únicamente en este servicio.
 
 ## Parte del circuito QuickTask GitOps
 
 | Repo | Rol |
 |---|---|
-| [`quicktask`](https://github.com/slashispy/quicktask) | Aplicación: API Go + MongoDB, valida JWT, `/health` y `/ready`. |
+| [`quicktask`](https://github.com/x-factor-machine/quicktask) | Aplicación: API Go + MongoDB, valida JWT, `/health` y `/ready`. |
 | **`quicktask-auth`** (este repo) | Emisor de JWT (Quarkus, client credentials, RS256). |
-| [`helm-chart-generic-app`](https://github.com/slashispy/helm-chart-generic-app) | Helm chart genérico y reutilizable (**cómo** se despliega). |
-| [`gitops-app-values`](https://github.com/slashispy/gitops-app-values) | Values por aplicación (**qué** se despliega). |
-| [`gitops-argocd-apps`](https://github.com/slashispy/gitops-argocd-apps) | App of Apps + ApplicationSet de Argo CD (**quién** reconcilia). |
-| [`kind-gitops-utility-belt`](https://github.com/slashispy/kind-gitops-utility-belt) | Bootstrap del cluster KIND, tutorial y sitio del proyecto. |
+| [`helm-chart-generic-app`](https://github.com/x-factor-machine/helm-chart-generic-app) | Helm chart genérico y reutilizable (**cómo** se despliega). |
+| [`gitops-app-values`](https://github.com/x-factor-machine/gitops-app-values) | Values por aplicación (**qué** se despliega). |
+| [`gitops-argocd-apps`](https://github.com/x-factor-machine/gitops-argocd-apps) | App of Apps + ApplicationSet de Argo CD (**quién** reconcilia). |
+| [`kind-gitops-utility-belt`](https://github.com/x-factor-machine/kind-gitops-utility-belt) | Bootstrap del cluster KIND, tutorial y sitio del proyecto. |
 
 ## Cómo funciona
 
@@ -114,11 +114,11 @@ La imagen no contiene claves: la privada se monta desde un Secret en `/keys/priv
 ## Despliegue en el circuito GitOps
 
 Se despliega como una app más con el chart genérico: `apps/quicktask-auth/` en
-[`gitops-app-values`](https://github.com/slashispy/gitops-app-values). Las claves y el cliente
-de demo los crea `make keys` en [`kind-gitops-utility-belt`](https://github.com/slashispy/kind-gitops-utility-belt)
+[`gitops-app-values`](https://github.com/x-factor-machine/gitops-app-values). Las claves y el cliente
+de demo los crea `make keys` en [`kind-gitops-utility-belt`](https://github.com/x-factor-machine/kind-gitops-utility-belt)
 como Secrets del cluster (`quicktask-auth-keys`, `quicktask-auth-demo-client`); el Secret con la clave
 pública (`quicktask-jwt-public`) es el que monta `quicktask`. Tutorial completo en el
-[sitio del proyecto](https://slashispy.github.io/kind-gitops-utility-belt/tutorial).
+[sitio del proyecto](https://x-factor-machine.github.io/kind-gitops-utility-belt/tutorial).
 
 El servicio es **sin estado y sin base de datos**. Si en el futuro necesitara persistencia
 (por ejemplo, registro de clientes dinámico o revocación de tokens), usaría el MongoDB del cluster

@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: QuickTask Auth API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /v1/auth/token:
+    post:
+      summary: Issue a JWT with client credentials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [grant_type, client_id, client_secret]
+              properties:
+                grant_type: { type: string, enum: [client_credentials] }
+                client_id: { type: string }
+                client_secret: { type: string, format: password }
+      responses:
+        '200':
+          description: Token issued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token: { type: string }
+                  token_type: { type: string }
+                  expires_in: { type: integer }
+        '400': { description: Invalid request or unsupported grant type }
+        '401': { description: Invalid client credentials }
+  /.well-known/jwks.json:
+    get:
+      summary: Public signing key
+      responses:
+        '200': { description: JSON Web Key Set }
